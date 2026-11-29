@@ -5,7 +5,7 @@ export default function SideTriggers({ onOpen }) {
         onClick={() => onOpen('vocab')}
         aria-label="Open German vocab review"
         title="German vocab"
-        className="flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-surface text-lg shadow-lg shadow-black/30 transition hover:border-accent/50"
+        className="flex h-11 w-11 items-center justify-center rounded-full border border-edge/10 bg-surface text-lg shadow-lg shadow-black/30 transition hover:border-accent/50"
       >
         🇩🇪
       </button>
@@ -13,7 +13,7 @@ export default function SideTriggers({ onOpen }) {
         onClick={() => onOpen('news')}
         aria-label="Open news digest"
         title="News"
-        className="flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-surface text-lg shadow-lg shadow-black/30 transition hover:border-accent/50"
+        className="flex h-11 w-11 items-center justify-center rounded-full border border-edge/10 bg-surface text-lg shadow-lg shadow-black/30 transition hover:border-accent/50"
       >
         📰
       </button>

@@ -73,7 +73,7 @@ export default function NewsPanel() {
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex items-center justify-between border-b border-white/[0.06]">
+      <div className="flex items-center justify-between border-b border-edge/[0.06]">
         <div className="flex gap-6">
           {TABS.map((tab) => (
             <button
@@ -95,7 +95,7 @@ export default function NewsPanel() {
           disabled={refreshing}
           aria-label="Fetch fresh news now"
           title="Fetch fresh news now"
-          className="mb-2.5 flex items-center gap-1.5 rounded-lg border border-white/10 px-3 py-1.5 text-sm text-muted transition hover:border-accent/50 hover:text-primary disabled:cursor-wait disabled:opacity-50"
+          className="mb-2.5 flex items-center gap-1.5 rounded-lg border border-edge/10 px-3 py-1.5 text-sm text-muted transition hover:border-accent/50 hover:text-primary disabled:cursor-wait disabled:opacity-50"
         >
           <span>{refreshing ? '…' : '↻'}</span>
           <span className="hidden sm:inline">Refresh</span>
@@ -118,7 +118,7 @@ export default function NewsPanel() {
           {items.map((item, idx) => {
             const { title, sections } = parseDigestSections(item.message)
             return (
-              <div key={item.id} className={idx > 0 ? 'border-t border-white/[0.06] pt-10' : ''}>
+              <div key={item.id} className={idx > 0 ? 'border-t border-edge/[0.06] pt-10' : ''}>
                 <p className="mb-1.5 font-mono text-xs text-muted">
                   {formatDay(item.createdAt)} &middot; {formatTime(item.createdAt)}
                 </p>
@@ -132,10 +132,10 @@ export default function NewsPanel() {
                   {sections.map((section, sIdx) => (
                     <div
                       key={sIdx}
-                      className="rounded-2xl border border-white/[0.06] bg-bg p-5 transition hover:border-white/[0.12]"
+                      className="rounded-2xl border border-edge/[0.06] bg-bg p-5 transition hover:border-edge/[0.12]"
                     >
                       {section.header && (
-                        <p className="mb-3 border-b border-white/[0.06] pb-3 text-sm">
+                        <p className="mb-3 border-b border-edge/[0.06] pb-3 text-sm">
                           {renderInline(section.header, `${item.id}-${sIdx}-h`)}
                         </p>
                       )}

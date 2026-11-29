@@ -29,7 +29,7 @@ function formatClock(seconds) {
 
 function StatTile({ label, value, accent = false }) {
   return (
-    <div className="flex-1 rounded-xl border border-white/[0.06] bg-surface px-4 py-2.5 text-center">
+    <div className="flex-1 rounded-xl border border-edge/[0.06] bg-surface px-4 py-2.5 text-center">
       <p className="text-[10px] uppercase tracking-widest text-muted">{label}</p>
       <p className={`mt-0.5 font-mono text-lg font-semibold ${accent ? 'text-accent' : 'text-primary'}`}>
         {value}
@@ -189,7 +189,7 @@ export default function MatchGame() {
     if (selection?.side === side && selection.cardId === cardId) {
       return `${base} border-accent/60 bg-accent/10 text-primary`
     }
-    return `${base} border-white/[0.06] bg-surface text-primary hover:border-white/20 hover:bg-white/[0.04]`
+    return `${base} border-edge/[0.06] bg-surface text-primary hover:border-edge/20 hover:bg-edge/[0.04]`
   }
 
   if (phase === 'loading') {
@@ -235,7 +235,7 @@ export default function MatchGame() {
           <StatTile label="Time" value={<span className={timeClass}>{formatClock(secondsLeft)}</span>} />
           <StatTile label="Best" value={highScore ?? '—'} />
         </div>
-        <div className="h-1 overflow-hidden rounded-full bg-white/[0.06]">
+        <div className="h-1 overflow-hidden rounded-full bg-edge/[0.06]">
           <div
             className={`h-full transition-[width] duration-1000 ease-linear ${barClass}`}
             style={{ width: `${(secondsLeft / ROUND_SECONDS) * 100}%` }}

@@ -8,12 +8,16 @@ export default {
         sans: ['Inter', 'sans-serif'],
       },
       colors: {
-        bg: '#0f0f0f',
-        surface: '#1a1a1a',
-        accent: '#7c6af7',
-        primary: '#f0f0f0',
-        muted: '#666666',
-        success: '#4ade80',
+        // Channels live in CSS variables (src/index.css) so light/dark is a
+        // single attribute flip on <html>, and /opacity modifiers still work.
+        bg: 'rgb(var(--c-bg) / <alpha-value>)',
+        surface: 'rgb(var(--c-surface) / <alpha-value>)',
+        accent: 'rgb(var(--c-accent) / <alpha-value>)',
+        primary: 'rgb(var(--c-primary) / <alpha-value>)',
+        muted: 'rgb(var(--c-muted) / <alpha-value>)',
+        success: 'rgb(var(--c-success) / <alpha-value>)',
+        // Hairlines and hover washes: white on dark, black on light.
+        edge: 'rgb(var(--c-edge) / <alpha-value>)',
       },
     },
   },

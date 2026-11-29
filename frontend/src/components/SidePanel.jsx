@@ -42,14 +42,14 @@ export default function SidePanel({ title, onClose, children, wide = false }) {
       aria-modal="true"
       className="fixed inset-0 z-50 flex animate-[einding-fade-in_0.15s_ease-out] flex-col bg-bg"
     >
-      <div className="flex items-center justify-between border-b border-white/[0.06] px-6 py-5 sm:px-10">
+      <div className="flex items-center justify-between border-b border-edge/[0.06] px-6 py-5 sm:px-10">
         <h2 className="text-xl font-medium text-primary">{title}</h2>
         <button
           onClick={onClose}
           aria-label="Close"
-          className="group flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-muted transition hover:bg-white/5 hover:text-primary"
+          className="group flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-muted transition hover:bg-edge/5 hover:text-primary"
         >
-          <span className="hidden rounded border border-white/10 px-1.5 py-0.5 font-mono text-[10px] text-muted/70 group-hover:text-muted sm:inline-block">
+          <span className="hidden rounded border border-edge/10 px-1.5 py-0.5 font-mono text-[10px] text-muted/70 group-hover:text-muted sm:inline-block">
             Esc
           </span>
           <span className="text-xl leading-none">&times;</span>

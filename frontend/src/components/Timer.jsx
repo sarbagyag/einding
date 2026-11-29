@@ -107,11 +107,11 @@ export default function Timer({ timer }) {
               placeholder="Custom"
               value={customInput}
               onChange={(e) => setCustomInput(e.target.value)}
-              className="w-20 rounded-md border border-white/10 bg-bg px-2 py-1 text-center font-mono text-xs text-primary placeholder:text-muted/60 focus:border-accent/70 focus:outline-none"
+              className="w-20 rounded-md border border-edge/10 bg-bg px-2 py-1 text-center font-mono text-xs text-primary placeholder:text-muted/60 focus:border-accent/70 focus:outline-none"
             />
             <button
               type="submit"
-              className="rounded-md border border-white/10 px-2.5 py-1 text-xs text-muted transition hover:border-white/25 hover:text-primary"
+              className="rounded-md border border-edge/10 px-2.5 py-1 text-xs text-muted transition hover:border-edge/25 hover:text-primary"
             >
               Set
             </button>
@@ -167,7 +167,7 @@ export default function Timer({ timer }) {
         {isBreak ? (
           <button
             onClick={skipBreak}
-            className="rounded-xl border border-white/10 px-6 py-2.5 font-medium text-muted transition hover:border-white/25 hover:text-primary"
+            className="rounded-xl border border-edge/10 px-6 py-2.5 font-medium text-muted transition hover:border-edge/25 hover:text-primary"
           >
             Skip break
           </button>
@@ -175,7 +175,7 @@ export default function Timer({ timer }) {
           accruedSeconds > 0 && (
             <button
               onClick={finishAndReset}
-              className="rounded-xl border border-white/10 px-6 py-2.5 font-medium text-muted transition hover:border-white/25 hover:text-primary"
+              className="rounded-xl border border-edge/10 px-6 py-2.5 font-medium text-muted transition hover:border-edge/25 hover:text-primary"
             >
               End &amp; log
             </button>

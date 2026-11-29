@@ -23,7 +23,7 @@ export default function Quote() {
 
   return (
     <footer className="mt-20 pb-10 text-center">
-      <div aria-hidden className="mx-auto mb-5 h-px w-10 bg-white/10" />
+      <div aria-hidden className="mx-auto mb-5 h-px w-10 bg-edge/10" />
       <p className="select-none text-base italic tracking-wide text-primary/70 sm:text-lg">
         {quote.text}
       </p>

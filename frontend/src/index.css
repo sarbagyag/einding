@@ -8,6 +8,30 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --c-bg: 15 15 15;
+  --c-surface: 26 26 26;
+  --c-accent: 124 106 247;
+  --c-primary: 240 240 240;
+  --c-muted: 102 102 102;
+  --c-success: 74 222 128;
+  --c-edge: 255 255 255;
+  --wash: 0.07;
+  color-scheme: dark;
+}
+
+:root[data-theme='light'] {
+  --c-bg: 246 245 241;
+  --c-surface: 255 255 255;
+  --c-accent: 108 92 231;
+  --c-primary: 24 24 27;
+  --c-muted: 113 113 122;
+  --c-success: 22 163 74;
+  --c-edge: 0 0 0;
+  --wash: 0.09;
+  color-scheme: light;
+}
+
 html,
 body,
 #root {
@@ -16,13 +40,14 @@ body,
 
 body {
   font-family: 'Inter', sans-serif;
-  /* Flat #0f0f0f with a faint violet wash top and bottom, so the page still
-     feels considered on tall desktop viewports where content doesn't fill
-     the full height. */
+  /* Flat background with a faint violet wash top and bottom, so the page
+     still feels considered on tall desktop viewports where content doesn't
+     fill the full height. */
   background:
-    radial-gradient(900px 500px at 50% -100px, rgba(124, 106, 247, 0.07), transparent 70%),
-    radial-gradient(1100px 600px at 12% 115%, rgba(124, 106, 247, 0.05), transparent 70%),
-    #0f0f0f;
+    radial-gradient(900px 500px at 50% -100px, rgb(var(--c-accent) / var(--wash)), transparent 70%),
+    radial-gradient(1100px 600px at 12% 115%, rgb(var(--c-accent) / calc(var(--wash) * 0.7)), transparent 70%),
+    rgb(var(--c-bg));
+  transition: background-color 0.2s;
   /* Keep content clear of the notch / home indicator when installed as a PWA. */
   padding-top: env(safe-area-inset-top);
   padding-bottom: env(safe-area-inset-bottom);
@@ -30,7 +55,7 @@ body {
 }
 
 ::selection {
-  background: rgba(124, 106, 247, 0.35);
+  background: rgb(var(--c-accent) / 0.35);
 }
 
 @keyframes einding-fade-in {
@@ -76,4 +101,15 @@ body {
   100% {
     transform: scale(0.97);
   }
+}
+
+/* The stock pale reds/oranges are tuned for the dark surface; on light they
+   wash out, so deepen them there. */
+:root[data-theme='light'] .text-red-300,
+:root[data-theme='light'] .text-red-400,
+:root[data-theme='light'] .hover\:text-red-400:hover {
+  color: rgb(220 38 38);
+}
+:root[data-theme='light'] .text-orange-300 {
+  color: rgb(234 88 12);
 }

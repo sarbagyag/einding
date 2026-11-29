@@ -29,7 +29,7 @@ export default function VocabReview() {
 
   return (
     <div className="flex flex-col items-center gap-6 py-16 text-center sm:flex-row sm:items-stretch sm:justify-center">
-      <div className="rounded-2xl border border-white/[0.06] bg-bg px-6 py-14 sm:px-10">
+      <div className="rounded-2xl border border-edge/[0.06] bg-bg px-6 py-14 sm:px-10">
         <p className="text-3xl">🎯</p>
         <p className="mt-4 text-lg font-medium text-primary/80">Quick Match</p>
         <p className="mt-1.5 text-sm text-muted">60-second matching game. Updates your FSRS schedule.</p>
@@ -44,7 +44,7 @@ export default function VocabReview() {
         </button>
       </div>
 
-      <div className="rounded-2xl border border-white/[0.06] bg-bg px-6 py-14 sm:px-10">
+      <div className="rounded-2xl border border-edge/[0.06] bg-bg px-6 py-14 sm:px-10">
         <p className="text-3xl">🇩🇪</p>
         <p className="mt-4 text-lg font-medium text-primary/80">Practice on AnkiWeb</p>
         <p className="mt-1.5 text-sm text-muted">Your decks and review history live there.</p>

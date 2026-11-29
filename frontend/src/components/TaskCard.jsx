@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import TaskStats from './TaskStats'
+import { TASK_DRAG_TYPE } from './DayTimeline'
 import { formatHours } from '../format'
 
 function GripIcon() {
@@ -30,6 +31,9 @@ export default function TaskCard({ task, isActive, isFirst, isLast, onDoNow, onD
   const [dragging, setDragging] = useState(false)
   const inputRef = useRef(null)
   const cardRef = useRef(null)
+  // Set while the reorder grip is held, so that gesture never turns into a
+  // drag-onto-the-timeline.
+  const gripHeld = useRef(false)
   // Window-level drag listeners outlive renders, so they read the latest props
   // through a ref instead of closing over stale ones.
   const live = useRef({})
@@ -52,6 +56,7 @@ export default function TaskCard({ task, isActive, isFirst, isLast, onDoNow, onD
   const startDrag = (e) => {
     if (e.button !== undefined && e.button !== 0) return
     e.preventDefault()
+    gripHeld.current = true
     setDragging(true)
     const onPointerMove = (ev) => {
       const rect = cardRef.current?.getBoundingClientRect()
@@ -61,6 +66,7 @@ export default function TaskCard({ task, isActive, isFirst, isLast, onDoNow, onD
       else if (ev.clientY > rect.bottom && !last) move(id, 1)
     }
     const stop = () => {
+      gripHeld.current = false
       setDragging(false)
       window.removeEventListener('pointermove', onPointerMove)
       window.removeEventListener('pointerup', stop)
@@ -96,12 +102,22 @@ export default function TaskCard({ task, isActive, isFirst, isLast, onDoNow, onD
   return (
     <div
       ref={cardRef}
+      draggable={!editing}
+      onDragStart={(e) => {
+        if (gripHeld.current) {
+          e.preventDefault()
+          return
+        }
+        e.dataTransfer.setData(TASK_DRAG_TYPE, task.id)
+        e.dataTransfer.setData('text/plain', task.name)
+        e.dataTransfer.effectAllowed = 'copy'
+      }}
       className={`overflow-hidden rounded-xl border transition-colors ${
         dragging ? 'ring-1 ring-accent/60 ' : ''
       }${
         isActive
           ? 'border-accent/40 bg-accent/[0.07]'
-          : 'border-white/[0.06] bg-surface hover:border-white/[0.12]'
+          : 'border-edge/[0.06] bg-surface hover:border-edge/[0.12]'
       }`}
     >
       <div className="flex items-center gap-2 py-2.5 pl-2 pr-3 sm:pr-4">
@@ -146,7 +162,7 @@ export default function TaskCard({ task, isActive, isFirst, isLast, onDoNow, onD
             <button
               onClick={startEditing}
               aria-label={`Rename ${task.name}`}
-              className="rounded-md p-2 text-muted transition hover:bg-white/5 hover:text-primary"
+              className="rounded-md p-2 text-muted transition hover:bg-edge/5 hover:text-primary"
             >
               <PencilIcon />
             </button>
@@ -179,7 +195,7 @@ export default function TaskCard({ task, isActive, isFirst, isLast, onDoNow, onD
       </div>
 
       {expanded && (
-        <div className="border-t border-white/[0.06] bg-bg/50 px-4 py-3">
+        <div className="border-t border-edge/[0.06] bg-bg/50 px-4 py-3">
           <TaskStats taskId={task.id} />
         </div>
       )}

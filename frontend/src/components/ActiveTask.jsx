@@ -4,10 +4,10 @@ import { formatHours } from '../format'
 export default function ActiveTask({ task, timer }) {
   if (!task) {
     return (
-      <div className="rounded-2xl border border-dashed border-white/10 bg-surface/40 px-6 py-10 text-center">
+      <div className="rounded-2xl border border-dashed border-edge/10 bg-surface/40 px-6 py-10 text-center">
         <p className="font-medium text-primary/80">Nothing in focus</p>
         <p className="mt-1.5 text-sm text-muted">
-          Pick a task below and hit &ldquo;Do Now&rdquo; to begin.
+          Hit &ldquo;Do Now&rdquo; on a task, or &#9654; on a block in your day.
         </p>
       </div>
     )

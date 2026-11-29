@@ -27,6 +27,14 @@ export const api = {
   listSessions: (taskId) => request(`/tasks/${taskId}/sessions`),
   logSession: (taskId, session) =>
     request(`/tasks/${taskId}/sessions`, { method: 'POST', body: JSON.stringify(session) }),
+  listSessionsInRange: (from, to) =>
+    request(`/sessions?from=${encodeURIComponent(from)}&to=${encodeURIComponent(to)}`),
+  listBlocks: (from, to) =>
+    request(`/blocks?from=${encodeURIComponent(from)}&to=${encodeURIComponent(to)}`),
+  createBlock: (block) => request('/blocks', { method: 'POST', body: JSON.stringify(block) }),
+  updateBlock: (id, times) =>
+    request(`/blocks/${id}`, { method: 'PATCH', body: JSON.stringify(times) }),
+  deleteBlock: (id) => request(`/blocks/${id}`, { method: 'DELETE' }),
   poolVocab: (count = 5) => request(`/vocab/pool?count=${count}`),
   reviewVocabBatch: (results) =>
     request('/vocab/reviews/batch', { method: 'POST', body: JSON.stringify({ results }) }),
